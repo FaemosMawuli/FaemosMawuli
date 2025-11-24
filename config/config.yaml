@@ -1,0 +1,227 @@
+# YouTube Multi-LLM System Configuration
+
+# Model Routing Strategy: Which model is best for each task?
+model_routing:
+  quick_summary:
+    primary: chatgpt
+    reason: "Fast, efficient for short summaries"
+
+  deep_analysis:
+    primary: claude
+    reason: "Superior reasoning, handles long context"
+
+  flashcards:
+    primary: chatgpt
+    reason: "Better at structured, creative output"
+
+  quiz_generation:
+    primary: chatgpt
+    reason: "Excellent at educational content creation"
+
+  technical_breakdown:
+    primary: claude
+    reason: "Best for complex technical analysis"
+
+  code_analysis:
+    primary: claude
+    reason: "Superior code understanding and explanation"
+
+  multi_video_synthesis:
+    primary: chatgpt
+    reason: "Good at comparing and synthesizing"
+
+  long_form_notes:
+    primary: claude
+    reason: "200K context window handles entire courses"
+
+  creative_repurposing:
+    primary: chatgpt
+    reason: "Better at creative transformations"
+
+# Workflow Definitions
+workflows:
+  full_learning_pipeline:
+    steps:
+      - name: "Quick Overview"
+        model: chatgpt
+        prompt_template: "quick_summary"
+        output: "overview.md"
+
+      - name: "Deep Dive Analysis"
+        model: claude
+        prompt_template: "deep_analysis"
+        output: "deep_dive.md"
+
+      - name: "Study Materials"
+        model: chatgpt
+        prompt_template: "flashcards"
+        output: "flashcards.md"
+
+      - name: "Practice Quiz"
+        model: chatgpt
+        prompt_template: "quiz"
+        output: "quiz.md"
+
+  research_pipeline:
+    steps:
+      - name: "Transcript Collection"
+        model: none
+        action: "fetch_transcripts"
+
+      - name: "Comprehensive Analysis"
+        model: claude
+        prompt_template: "research_analysis"
+        output: "research_notes.md"
+
+      - name: "Key Insights Summary"
+        model: chatgpt
+        prompt_template: "insights_summary"
+        output: "insights.md"
+
+  quick_review:
+    steps:
+      - name: "5-Minute Summary"
+        model: chatgpt
+        prompt_template: "tldr"
+        output: "tldr.md"
+
+      - name: "Key Timestamps"
+        model: chatgpt
+        prompt_template: "timestamps"
+        output: "timestamps.md"
+
+# Prompt Templates
+prompts:
+  quick_summary:
+    system: "You are an expert at summarizing video content concisely."
+    user: |
+      Video Title: {title}
+      Duration: {duration}
+      Transcript: {transcript}
+
+      Create a concise 5-paragraph summary:
+      1. Main topic and purpose
+      2. Key concepts (3-5 points)
+      3. Important details or examples
+      4. Practical applications
+      5. Conclusion and takeaways
+
+  deep_analysis:
+    system: "You are an expert analyst specializing in deep, comprehensive content analysis."
+    user: |
+      Video Title: {title}
+      Channel: {channel}
+      Transcript: {transcript}
+
+      Provide a comprehensive analysis including:
+
+      ## Overview
+      - Context and background
+      - Target audience
+      - Learning objectives
+
+      ## Detailed Breakdown
+      - Major sections with timestamps
+      - Key concepts explained in detail
+      - Technical depth analysis
+      - Examples and demonstrations
+
+      ## Critical Evaluation
+      - Strengths of the presentation
+      - Potential gaps or limitations
+      - Additional resources needed
+
+      ## Actionable Insights
+      - What to do with this information
+      - Next steps for learning
+      - Related topics to explore
+
+  flashcards:
+    system: "You are an expert at creating effective study materials."
+    user: |
+      Based on this video transcript, create 15-20 flashcards for spaced repetition learning.
+
+      Video: {title}
+      Transcript: {transcript}
+
+      Format each flashcard as:
+      Q: [Question]
+      A: [Answer]
+      ---
+
+      Focus on:
+      - Key concepts and definitions
+      - Important facts and figures
+      - Cause-and-effect relationships
+      - Practical applications
+
+  quiz:
+    system: "You are an expert educational content creator."
+    user: |
+      Create a 10-question quiz based on this video content.
+
+      Video: {title}
+      Transcript: {transcript}
+
+      Include:
+      - 5 multiple choice questions
+      - 3 short answer questions
+      - 2 scenario-based questions
+
+      Provide correct answers at the end.
+
+  code_analysis:
+    system: "You are an expert programming instructor."
+    user: |
+      Analyze this programming tutorial in depth.
+
+      Video: {title}
+      Transcript: {transcript}
+
+      Provide:
+      1. Code breakdown with explanations
+      2. Best practices highlighted
+      3. Common pitfalls to avoid
+      4. Suggestions for practice exercises
+      5. Links to related concepts
+
+  research_analysis:
+    system: "You are a research assistant creating comprehensive academic notes."
+    user: |
+      Analyze this content for research purposes.
+
+      Title: {title}
+      Transcript: {transcript}
+
+      Create detailed research notes including:
+      - Main thesis/argument
+      - Supporting evidence
+      - Methodology (if applicable)
+      - Key findings or insights
+      - Connections to other work
+      - Critical evaluation
+      - Citations and references
+      - Further research directions
+
+# Output Settings
+output:
+  default_format: markdown
+  include_timestamps: true
+  include_metadata: true
+  include_video_link: true
+
+  markdown:
+    include_toc: true
+    heading_level: 2
+
+  pdf:
+    font_size: 11
+    include_images: false
+    page_size: A4
+
+# Processing Settings
+processing:
+  max_concurrent_requests: 3
+  timeout: 300  # seconds
+  enable_caching: true
+  cache_duration: 86400  # 24 hours in seconds

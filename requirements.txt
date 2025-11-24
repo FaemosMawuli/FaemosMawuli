@@ -1,0 +1,33 @@
+# Core Dependencies
+python-dotenv==1.0.0
+pyyaml==6.0.1
+requests==2.31.0
+click==8.1.7
+
+# YouTube Integration
+youtube-transcript-api==0.6.2
+google-api-python-client==2.108.0
+
+# LLM APIs
+openai==1.6.1
+anthropic==0.8.1
+
+# Optional: Free Gemini (no paid subscription needed)
+google-generativeai==0.3.2
+
+# Output Formatting
+markdown==3.5.1
+reportlab==4.0.7
+fpdf2==2.7.6
+
+# Data Processing
+pandas==2.1.4
+beautifulsoup4==4.12.2
+
+# CLI
+rich==13.7.0
+typer==0.9.0
+
+# Utilities
+httpx==0.25.2
+tenacity==8.2.3
