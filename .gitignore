@@ -44,6 +44,7 @@ Thumbs.db
 outputs/
 *.md
 !README.md
+!CLAUDE.md
 !docs/*.md
 
 # Logs
